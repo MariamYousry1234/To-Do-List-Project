@@ -17,31 +17,34 @@ namespace To_Do_List_Project
         {
             InitializeComponent();
         }
-        
-     
 
+        public TreeNode NodeToEdit;
+     
         void AddNewNode()
         {
-            TreeNode NewNode = new TreeNode(textBox1.Text);
-            ToDoList.Nodes.Add(NewNode);
+
+            TreeNode NewNode = new TreeNode(txtTask.Text);
+            tvToDoList.Nodes.Add(NewNode);
+            Reset();
+            UpdateProgressBar();
 
         }
         void Reset()
         {
-            textBox1.Text = "";
-            textBox1.Focus();
+            txtTask.Text = "";
+            txtTask.Focus();
         }
 
         
         int NumberOfCheckedItems()
         {
-            if (ToDoList.Nodes.Count == 0) return 0;
+            if (tvToDoList.Nodes.Count == 0) return 0;
 
             int Number = 0;
 
-            for(int i=0;i< ToDoList.Nodes.Count;i++)
+            for(int i=0;i< tvToDoList.Nodes.Count;i++)
             {
-                if (ToDoList.Nodes[i].Checked) Number++;
+                if (tvToDoList.Nodes[i].Checked) Number++;
             }
 
             return Number;
@@ -51,34 +54,41 @@ namespace To_Do_List_Project
         void UpdateProgressBar()
         {
             int CheckedItems = NumberOfCheckedItems();
-            progressBar1.Maximum = ToDoList.Nodes.Count;
 
-
-            Thread.Sleep(500);
+            progressBar1.Maximum = tvToDoList.Nodes.Count;
             progressBar1.Value = CheckedItems;
 
             if (progressBar1.Maximum == 0) progressBar1.Maximum = 1;
 
             lblProgress.Text=(int)(((float) CheckedItems/ progressBar1.Maximum ) *100)+"%";
-
-            progressBar1.Refresh();
-            lblProgress.Refresh();
+  
         }
+
     
+        void Edit()
+        {
+            EditTask frmEditTask = new EditTask();
+            frmEditTask.txtEditTask.Text = NodeToEdit.Text;
+            if (frmEditTask.ShowDialog() == DialogResult.OK)
+            {
+                NodeToEdit.Text = frmEditTask.EditName;
+              
+            }
+        }
         private void btnAdd_Click(object sender, EventArgs e)
         {
             AddNewNode();
-            Reset();
-            UpdateProgressBar();
+         
         }
 
        
  
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(textBox1.Text))
+            if (!string.IsNullOrEmpty(txtTask.Text.Trim()))
                 btnAdd.Enabled = true;
-
+           
+  
             else
                 btnAdd.Enabled = false;
         }
@@ -87,28 +97,28 @@ namespace To_Do_List_Project
         {
             this.BeginInvoke((MethodInvoker)delegate
             {
-                textBox1.Focus();
+                txtTask.Focus();
             });
             
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (ToDoList.Nodes.Count == 0 ) return;
+            if (tvToDoList.Nodes.Count == 0 ) return;
 
-            if(ToDoList.SelectedNode == null)
+            if(tvToDoList.SelectedNode == null)
             {
                 MessageBox.Show("Select an item to Delete");
                 return;
             }
 
-            ToDoList.SelectedNode.Remove();
+            tvToDoList.SelectedNode.Remove();
             UpdateProgressBar();
         }
 
         private void btnClearAll_Click(object sender, EventArgs e)
         {
-            ToDoList.Nodes.Clear();
+            tvToDoList.Nodes.Clear();
             UpdateProgressBar();
             Reset();
         }
@@ -119,5 +129,51 @@ namespace To_Do_List_Project
         }
 
        
+        private void deleteTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            tvToDoList.SelectedNode.Remove();
+            UpdateProgressBar();
+        }
+
+        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
+        {
+            if (tvToDoList.SelectedNode == null)
+                e.Cancel=true;
+            else
+            {
+                //check if selected node is already checked 
+                if (tvToDoList.SelectedNode.Checked)
+                    markAsDoneToolStripMenuItem.Enabled = false;
+                else
+                    markAsDoneToolStripMenuItem.Enabled = true;
+            }
+          
+        }
+
+        private void markAsDoneToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (tvToDoList.SelectedNode.Checked) return;
+
+            tvToDoList.SelectedNode.Checked = true;
+            UpdateProgressBar();
+        }
+
+        private void editTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (tvToDoList.SelectedNode == null) return;
+
+            NodeToEdit = tvToDoList.SelectedNode;
+
+            Edit();
+        }
+
+       
+        private void textBox1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtTask.Text.Trim()) && e.KeyCode == Keys.Enter)
+            {
+                AddNewNode();
+            }
+        }
     }
 }

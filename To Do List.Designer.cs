@@ -29,15 +29,21 @@ namespace To_Do_List_Project
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
-            this.ToDoList = new System.Windows.Forms.TreeView();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.tvToDoList = new System.Windows.Forms.TreeView();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.deleteTaskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.editTaskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.markAsDoneToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.txtTask = new System.Windows.Forms.TextBox();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnClearAll = new System.Windows.Forms.Button();
             this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.label2 = new System.Windows.Forms.Label();
             this.lblProgress = new System.Windows.Forms.Label();
+            this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -52,27 +58,60 @@ namespace To_Do_List_Project
             this.label1.TabIndex = 0;
             this.label1.Text = "Your To Do List";
             // 
-            // ToDoList
+            // tvToDoList
             // 
-            this.ToDoList.CheckBoxes = true;
-            this.ToDoList.Font = new System.Drawing.Font("Tahoma", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ToDoList.FullRowSelect = true;
-            this.ToDoList.Location = new System.Drawing.Point(163, 119);
-            this.ToDoList.Name = "ToDoList";
-            this.ToDoList.ShowLines = false;
-            this.ToDoList.Size = new System.Drawing.Size(385, 307);
-            this.ToDoList.TabIndex = 1;
-            this.ToDoList.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.ToDoList_AfterCheck);
+            this.tvToDoList.CheckBoxes = true;
+            this.tvToDoList.ContextMenuStrip = this.contextMenuStrip1;
+            this.tvToDoList.Font = new System.Drawing.Font("Tahoma", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tvToDoList.FullRowSelect = true;
+            this.tvToDoList.Location = new System.Drawing.Point(163, 119);
+            this.tvToDoList.Name = "tvToDoList";
+            this.tvToDoList.ShowLines = false;
+            this.tvToDoList.Size = new System.Drawing.Size(385, 307);
+            this.tvToDoList.TabIndex = 1;
+            this.tvToDoList.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.ToDoList_AfterCheck);
             // 
-            // textBox1
+            // contextMenuStrip1
             // 
-            this.textBox1.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(284, 467);
-            this.textBox1.Multiline = true;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(264, 36);
-            this.textBox1.TabIndex = 2;
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.deleteTaskToolStripMenuItem,
+            this.editTaskToolStripMenuItem,
+            this.markAsDoneToolStripMenuItem});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(149, 70);
+            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
+            // 
+            // deleteTaskToolStripMenuItem
+            // 
+            this.deleteTaskToolStripMenuItem.Name = "deleteTaskToolStripMenuItem";
+            this.deleteTaskToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
+            this.deleteTaskToolStripMenuItem.Text = "Delete Task";
+            this.deleteTaskToolStripMenuItem.Click += new System.EventHandler(this.deleteTaskToolStripMenuItem_Click);
+            // 
+            // editTaskToolStripMenuItem
+            // 
+            this.editTaskToolStripMenuItem.Name = "editTaskToolStripMenuItem";
+            this.editTaskToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
+            this.editTaskToolStripMenuItem.Text = "Edit Task";
+            this.editTaskToolStripMenuItem.Click += new System.EventHandler(this.editTaskToolStripMenuItem_Click);
+            // 
+            // markAsDoneToolStripMenuItem
+            // 
+            this.markAsDoneToolStripMenuItem.Name = "markAsDoneToolStripMenuItem";
+            this.markAsDoneToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
+            this.markAsDoneToolStripMenuItem.Text = "Mark As Done";
+            this.markAsDoneToolStripMenuItem.Click += new System.EventHandler(this.markAsDoneToolStripMenuItem_Click);
+            // 
+            // txtTask
+            // 
+            this.txtTask.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTask.Location = new System.Drawing.Point(284, 467);
+            this.txtTask.Multiline = true;
+            this.txtTask.Name = "txtTask";
+            this.txtTask.Size = new System.Drawing.Size(264, 36);
+            this.txtTask.TabIndex = 2;
+            this.txtTask.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtTask.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox1_KeyDown);
             // 
             // btnAdd
             // 
@@ -152,12 +191,13 @@ namespace To_Do_List_Project
             this.Controls.Add(this.btnClearAll);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.ToDoList);
+            this.Controls.Add(this.txtTask);
+            this.Controls.Add(this.tvToDoList);
             this.Controls.Add(this.label1);
             this.Name = "Form1";
             this.Text = "To Do List";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -166,14 +206,18 @@ namespace To_Do_List_Project
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TreeView ToDoList;
-        private System.Windows.Forms.TextBox textBox1;
+        public System.Windows.Forms.TreeView tvToDoList;
+        private System.Windows.Forms.TextBox txtTask;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Button btnClearAll;
         private System.Windows.Forms.ProgressBar progressBar1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblProgress;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem deleteTaskToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem editTaskToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem markAsDoneToolStripMenuItem;
     }
 }
 
